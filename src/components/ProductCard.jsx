@@ -1,36 +1,28 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../hooks/useCart";
+import Button from "./Button";
 import "./ProductCard.css";
-import { useNavigate } from "react-router-dom";
 
-function ProductCard({ product, detailedView = false }) {
-  const navigate = useNavigate();
-
-  const handleClick = () => {
-    if (!detailedView) {
-      navigate(`/products/${product.id}`);
-    }
-  };
+export default function ProductCard({ product, detailedView }) {
+  const { addItem } = useCart();
 
   return (
-    <div className='card' onClick={handleClick}>
+    <div className="card">
       <img src={product.image} alt={product.title} />
-
-      <div className='separator'></div>
-
-      <div className='price'>
-        R$ {product.price.toFixed(2).replace(".", ",")}
-      </div>
-
       <h3>{product.title}</h3>
-
-      {detailedView && (
-        <>
-          <p className="product-description">{product.description}</p>
-
-          <span className="product-category">{product.category}</span>
-        </>
-      )}
+      <p className="price">R$ {product.price}</p>
+      
+      <div className="card-actions">
+        {!detailedView && (
+          <Button onClick={() => addItem(product, 1)}>
+            Adicionar ao carrinho
+          </Button>
+        )}
+        
+        <Link to={`/products/${product.id}`}>
+          <Button variant="secondary">Ver detalhes</Button>
+        </Link>
+      </div>
     </div>
   );
 }
-
-export default ProductCard;
